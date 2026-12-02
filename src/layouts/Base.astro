@@ -110,9 +110,29 @@ const jsonLd = {
         }, { rootMargin: '200px' });
         videos.forEach((v) => io.observe(v));
       }
-      // Back-to-top button
+      // Scroll reveal: tag only elements that start below the fold, so nothing visible flickers
+      const REVEAL = '.sec-head, .lunch__title, .lunch__meta, .lunch__col, .lunch__foot, .card, .alt-row, .about__body > *, .about__img, .menu-cat, .gallery figure, .contact-info, .map, .feature-row > *, .etlap-intro, .etlap-cat .h2, .etlap-grid > div, .wtable, .lunch-info, .hours-list li, .contact-split > *, .footer-col, .review';
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const fold = window.innerHeight;
+        const items = [...document.querySelectorAll<HTMLElement>(REVEAL)].filter((el) => el.getBoundingClientRect().top > fold * 0.9);
+        const counters = new Map<Element, number>();
+        items.forEach((el) => {
+          const parent = el.parentElement as Element;
+          const i = counters.get(parent) ?? 0;
+          counters.set(parent, i + 1);
+          el.style.setProperty('--d', `${Math.min(i, 6) * 90}ms`);
+          el.setAttribute('data-reveal', '');
+        });
+        const ro = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); ro.unobserve(e.target); }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+        items.forEach((el) => ro.observe(el));
+      }
+      // Back-to-top button (template: appears after 100 px)
       const top = document.querySelector('.back-top');
-      const onScroll = () => top?.classList.toggle('is-visible', window.scrollY > 900);
+      const onScroll = () => top?.classList.toggle('is-visible', window.scrollY > 100);
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
     </script>

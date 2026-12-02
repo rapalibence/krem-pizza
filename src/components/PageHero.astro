@@ -10,13 +10,9 @@ interface Props {
 }
 const { badge, title, text, image, video, poster, compact } = Astro.props;
 ---
-<section class:list={['hero', { 'hero--compact': compact }]}>
+<section class:list={['hero', { 'hero--compact': compact, 'hero--fixed': !video && image }]} style={!video && image ? `background-image:url('${image}')` : undefined}>
   <div class="hero__media" aria-hidden="true">
-    {video ? (
-      <video muted loop playsinline autoplay preload="none" poster={poster} data-src={video}></video>
-    ) : (
-      image && <img src={image} alt="" fetchpriority="high" decoding="async" />
-    )}
+    {video && <video muted loop playsinline autoplay preload="none" poster={poster} data-src={video}></video>}
   </div>
   <div class="hero__inner">
     <p class="hero__badge">{badge}</p>
