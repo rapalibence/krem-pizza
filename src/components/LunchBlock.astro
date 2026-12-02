@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro';
+import menu from '../data/heti-menu.json';
+import { ft } from '../lib/format.js';
+---
+<section class="lunch" id="tartalom" style="background-image:url('/img/bg/lunch.webp')" aria-labelledby="ebed-cim">
+  <div class="container">
+    <h2 class="lunch__title" id="ebed-cim">Heti ebédajánlat</h2>
+    <p class="lunch__meta">
+      <span><strong>{menu.datum}</strong></span>
+      <span>Hétköznap {menu.ido}</span>
+      <span>Leves + főétel: <span class="price">{ft(menu.ar)}</span></span>
+    </p>
+    <div class="lunch__cols">
+      <div class="lunch__col lunch__col--soup">
+        <h3>Napi leves</h3>
+        <ul class="lunch__soups">
+          {menu.levesek.map((l) => <li><b title={l.nap}>{l.rovid}</b><span>{l.nev}</span></li>)}
+        </ul>
+      </div>
+      <div class="lunch__col lunch__col--main">
+        <h3>Választható főétel</h3>
+        <ul class="lunch__mains">
+          {menu.foetelek.map((f) => <li>{f.nev}{f.megj && <small>{f.megj}</small>}</li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="lunch__foot">
+      <p>Minden héten más levesválasztékkal, választható főétellel, minőségi alapanyagokból, olaszos ízvilággal.</p>
+      <a class="btn" href="/ebedajanlat/">Heti menü részletei <Icon name="chevron" /></a>
+    </div>
+    <p class="lunch__notes">{menu.megjegyzesek.join(' ')}</p>
+  </div>
+</section>

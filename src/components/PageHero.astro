@@ -1,0 +1,28 @@
+---
+interface Props {
+  badge: string;
+  title: string;
+  text?: string;
+  image?: string;
+  video?: string;
+  poster?: string;
+  compact?: boolean;
+}
+const { badge, title, text, image, video, poster, compact } = Astro.props;
+---
+<section class:list={['hero', { 'hero--compact': compact }]}>
+  <div class="hero__media" aria-hidden="true">
+    {video ? (
+      <video muted loop playsinline autoplay preload="none" poster={poster} data-src={video}></video>
+    ) : (
+      image && <img src={image} alt="" fetchpriority="high" decoding="async" />
+    )}
+  </div>
+  <div class="hero__inner">
+    <p class="hero__badge">{badge}</p>
+    <h1 class="hero__title">{title}</h1>
+    {text && <p class="hero__text">{text}</p>}
+    <slot />
+  </div>
+  <a class="scroll-cue" href="#tartalom" aria-label="Görgess lejjebb"></a>
+</section>

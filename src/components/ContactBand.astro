@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import MapEmbed from './MapEmbed.astro';
+import site from '../data/site.json';
+---
+<section class="contact-band" style="background-image:url('/img/bg/contact.webp')" aria-labelledby="kapcsolat-cim">
+  <div class="container">
+    <div class="contact-info">
+      <p class="eyebrow">Kapcsolat</p>
+      <h2 class="h2 h2--lined" id="kapcsolat-cim">Látogass el hozzánk</h2>
+      <p>Legyen szó egy gyors ebédről, egy frissen sütött pizzáról vagy egy kellemes vacsoráról, szeretettel várunk Székesfehérváron.</p>
+      <div class="ibox">
+        <span class="ibox__icon"><Icon name="mail" /></span>
+        <div><h3>E-mail</h3><a href={`mailto:${site.email}`}>{site.email}</a></div>
+      </div>
+      <div class="ibox">
+        <span class="ibox__icon"><Icon name="phone" /></span>
+        <div><h3>Telefon</h3><a href={site.phoneHref}>{site.phone}</a></div>
+      </div>
+      <div class="ibox">
+        <span class="ibox__icon"><Icon name="pin" /></span>
+        <div><h3>Cím</h3><a href={site.mapsUrl} target="_blank" rel="noopener">{site.address.full}</a></div>
+      </div>
+      <div class="socials">
+        <a href={site.facebook} target="_blank" rel="noopener" aria-label="Krém Pizzéria a Facebookon"><Icon name="facebook" /></a>
+        <a href={site.instagram} target="_blank" rel="noopener" aria-label="Krém Pizzéria az Instagramon"><Icon name="instagram" /></a>
+      </div>
+    </div>
+    <MapEmbed />
+  </div>
+</section>

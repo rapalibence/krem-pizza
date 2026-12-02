@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import MenuItem from '../components/MenuItem.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import etlap from '../data/etlap.json';
+
+// Category icons; the four wine lists share one icon and one nav entry
+const iconFor = (slug: string) => (slug.endsWith('borok') ? 'borok' : slug);
+const navCats = etlap.categories.filter((c) => !c.slug.endsWith('borok') || c.slug === 'magyar-borok');
+const navName = (c: any) => (c.slug === 'magyar-borok' ? 'Borok' : c.name);
+
+const half = (items: any[]) => {
+  const mid = Math.ceil(items.length / 2);
+  return [items.slice(0, mid), items.slice(mid)];
+};
+---
+<Base
+  title="Étlap"
+  description="A Krém Pizzéria teljes étlapja: nápolyi vörös és fehér pizzák, római pizzaszeletek, házi tészták, saláták, desszertek és italok, árakkal."
+>
+  <PageHero
+    badge="Krém Pizzéria • Étlap"
+    title="Étlap"
+    text="Kézzel készült pizzák, különleges ízek, friss házi tészták, desszertek és italok."
+    image="/img/bg/hero-etlap.webp"
+  />
+
+  <section class="sec sec--alt" id="tartalom">
+    <div class="container">
+      <nav class="cat-nav" aria-label="Étlap kategóriák">
+        {navCats.map((c) => (
+          <a href={`#${c.slug}`}>
+            <img src={`/img/etlap/kat-${iconFor(c.slug)}.webp`} alt="" width="76" height="76" loading="lazy" />
+            <span>{navName(c)}</span>
+          </a>
+        ))}
+      </nav>
+      <div class="etlap-intro">
+        <h2 class="h2 h2--lined">Üdvözlünk!</h2>
+        {etlap.intro.map((p) => <p>{p}</p>)}
+        <p class="note">{etlap.serviceNote}</p>
+        <div class="btn-row">
+          <a class="btn" href={etlap.pdf} target="_blank" rel="noopener">Letölthető étlap (PDF) <Icon name="chevron" /></a>
+          <a class="btn btn--ghost" href={site.phoneHref}>Asztalfoglalás <Icon name="chevron" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {etlap.categories.map((cat: any) => (
+    <section class="etlap-cat" id={cat.slug} aria-labelledby={`${cat.slug}-cim`}>
+      <div class="container">
+        <h2 class="h2 h2--lined" id={`${cat.slug}-cim`}>{cat.name}</h2>
+        {cat.subtitle?.map((s: string) => <p class="etlap-cat__sub">{s}</p>)}
+        {cat.priceRange && <p class="etlap-cat__sub etlap-cat__range">Szeletenként {cat.priceRange}</p>}
+        <div class="etlap-grid">
+          {half(cat.items).map((col) => (
+            <div>{col.map((item: any) => <MenuItem item={item} />)}</div>
+          ))}
+        </div>
+        {cat.notes && (
+          <ul class="etlap-notes">{cat.notes.map((n: string) => <li>{n}</li>)}</ul>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <section class="sec sec--alt">
+    <div class="container" style="text-align:center">
+      <p class="lead" style="color:#fff;margin-bottom:30px">{etlap.serviceNote}</p>
+      <div class="btn-row btn-row--center">
+        <a class="btn" href={site.phoneHref}>Rendelés elvitelre: {site.phone} <Icon name="chevron" /></a>
+        <a class="btn btn--ghost" href="/hazhozszallitas/">Házhozszállítás <Icon name="chevron" /></a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,25 @@
+---
+import { ft } from '../lib/format.js';
+interface Props {
+  item: { name: string; price?: number; priceText?: string; desc?: string; descEn?: string; extra?: string; image?: string };
+  showEn?: boolean;
+}
+const { item, showEn = true } = Astro.props;
+---
+<article class="mi">
+  {item.image && <img class="mi__img" src={item.image} alt={item.name} width="95" height="95" loading="lazy" decoding="async" />}
+  <div class="mi__body">
+    <div class="mi__head">
+      <h3 class="mi__name">{item.name}</h3>
+      {(item.price || item.priceText) && <span class="mi__dots" aria-hidden="true"></span>}
+      {item.price ? <span class="mi__price">{ft(item.price)}</span> : item.priceText && <span class="mi__price">{item.priceText}</span>}
+    </div>
+    {(item.desc || item.descEn) && (
+      <p class="mi__desc">
+        {item.desc}
+        {showEn && item.descEn && <span class="mi__en" lang="en">{item.descEn}</span>}
+        {item.extra && <span class="mi__extra">{item.extra}</span>}
+      </p>
+    )}
+  </div>
+</article>

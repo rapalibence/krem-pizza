@@ -1,0 +1,942 @@
+{
+  "intro": [
+    "A Krém Pizzéria étlapja úgy lett kialakítva, hogy egyrészt a szezonális alapanyagokat fogyaszthasd a különböző római és nápolyi pizzáinkon, másrészt igyekszünk mindenki ízlését kiszolgálni. Az alaptésztánkat saját receptúra alapján, minimum 48 órán át tartó kovászos kelesztéssel állítjuk elő, így lesz „ez más tészta”.",
+    "A hagyományos olasz alapanyagokat válogatott magyar alapanyagokkal egészítjük ki. Küldetésünk, hogy kiváló minőségű, ízletes pizzákat és tésztákat készítsünk."
+  ],
+  "serviceNote": "A feltüntetett árak bruttó árak, 12% szervizdíjat számolunk fel.",
+  "pdf": "/etlap.pdf",
+  "categories": [
+    {
+      "slug": "voros-pizzak",
+      "name": "Vörös pizzák",
+      "subtitle": [
+        "NÁPOLY STÍLUSÚ PIZZÁK",
+        "SAN MARZANO D.O.P. PARADICSOM ALAPPAL"
+      ],
+      "items": [
+        {
+          "name": "MARINARA",
+          "price": 2690,
+          "desc": "oregánó, fokhagyma, extra szűz olivaolaj",
+          "descEn": "oregano, garlic, extra virgin olive oil",
+          "image": "/img/etlap/voros-pizzak-marinara.webp"
+        },
+        {
+          "name": "MARGHERITA",
+          "price": 2890,
+          "desc": "fior di latte, parmezán, bazsalikom, extra szűz olivaolaj",
+          "descEn": "fior di latte, parmesan, basil, extra virgin olive oil",
+          "image": "/img/etlap/voros-pizzak-margherita.webp"
+        },
+        {
+          "name": "SZALÁMIS",
+          "price": 3490,
+          "desc": "Calabra Spianata csípős szalámi VAGY Milánói csemege szalámi, fior di latte, extra szűz olivaolaj",
+          "descEn": "fior di latte, Calabra Spianata spicy salami OR Milanese mild salami, extra virgin olive oil",
+          "image": "/img/etlap/voros-pizzak-szalamis.webp"
+        },
+        {
+          "name": "GOMBÁS",
+          "price": 3490,
+          "desc": "pirított csiperke gomba, fior di latte, extra szűz olivaolaj",
+          "descEn": "fior di latte, fried champignon mushrooms, extra virgin olive oil",
+          "image": "/img/etlap/voros-pizzak-gombas.webp"
+        },
+        {
+          "name": "NÉGY ÉVSZAK",
+          "price": 5290,
+          "desc": "fior di latte, milánói csemege szalámi, articsóka, csiperke gomba",
+          "descEn": "fior di latte, Milano-style salami, artichokes, mushrooms, olives",
+          "image": "/img/etlap/voros-pizzak-negy-evszak.webp"
+        },
+        {
+          "name": "PÁRMAI",
+          "price": 4490,
+          "desc": "pármai sonka, parmezán, extra szűz olivaolaj",
+          "descEn": "parma ham, parmesan, extra virgin olive oil",
+          "image": "/img/etlap/voros-pizzak-parmai.webp"
+        },
+        {
+          "name": "ZÖLDSÉGES",
+          "price": 3590,
+          "desc": "grillezett cukkini, padlizsán, kalifornia paprika, lilahagyma, koktélparadicsom, extra szűz olivaolaj, fior di latte",
+          "descEn": "fior di latte, grilled zucchini, eggplant, bell pepper, red onion, cherry tomato, extra virgin olive oil",
+          "image": "/img/etlap/voros-pizzak-zoldseges.webp"
+        },
+        {
+          "name": "SONKÁS",
+          "price": 3690,
+          "desc": "főtt sonka, fior di latte, extra szűz olivaolaj",
+          "descEn": "fior di latte, cooked ham, extra virgin olive oil",
+          "image": "/img/etlap/voros-pizzak-sonkas.webp"
+        },
+        {
+          "name": "BIVALY",
+          "price": 4490,
+          "desc": "D.O.P. bivalymozzarella, fior di latte, rukkola, koktélparadicsom, extra szűz olivaolaj",
+          "descEn": "fior di latte, D.O.P. buffalo mozzarella, arugula, cherry tomato, extra virgin olive oil",
+          "image": "/img/etlap/voros-pizzak-bivaly.webp"
+        },
+        {
+          "name": "PEPPERONI",
+          "price": 4390,
+          "desc": "fior di latte, pepperoni szalámi, csemege pepperoni paprika",
+          "descEn": "fior di latte, pepperoni salami, mild pepperoni pepper",
+          "image": "/img/etlap/voros-pizzak-pepperoni.webp"
+        }
+      ]
+    },
+    {
+      "slug": "feher-pizzak",
+      "name": "Fehér pizzák",
+      "subtitle": [
+        "NÁPOLY STÍLUSÚ PIZZÁK TEJSZÍNES-SAJTOS ALAPPAL"
+      ],
+      "items": [
+        {
+          "name": "BURRATA",
+          "price": 4490,
+          "desc": "burrata krémsajt, fior di latte, bazsalikom, extra szűz olivaolaj",
+          "descEn": "fior di latte, burrata cream cheese, arugula, basil, extra virgin olive oil",
+          "image": "/img/etlap/feher-pizzak-burrata.webp"
+        },
+        {
+          "name": "SZALÁMIS",
+          "price": 3490,
+          "desc": "Calabra Spianata csípős szalámi VAGY Milánói csemege szalámi, fior di latte, extra szűz olivaolaj",
+          "descEn": "fior di latte, Calabra Spianata spicy salami OR Milanese mild salami, extra virgin olive oil",
+          "image": "/img/etlap/feher-pizzak-szalamis.webp"
+        },
+        {
+          "name": "SOKSAJTOS",
+          "price": 4390,
+          "desc": "fior di latte, parmezán, gorgonzola, füstölt sajt, extra szűz olivaolaj",
+          "descEn": "fior di latte, parmesan, gorgonzola, smoked cheese, extra virgin olive oil",
+          "image": "/img/etlap/feher-pizzak-soksajtos.webp"
+        },
+        {
+          "name": "PÁRMAI",
+          "price": 4690,
+          "desc": "pármai sonka, rukkola, koktélparadicsom, extra szűz olivaolaj",
+          "descEn": "parma ham, arugula, cherry tomato, parmesan, extra virgin olive oil",
+          "image": "/img/etlap/feher-pizzak-parmai.webp"
+        },
+        {
+          "name": "BRESAOLA",
+          "price": 4390,
+          "desc": "fior di latte, bresaola, aszalt paradicsom, bébispenót",
+          "descEn": "fior di latte, bresaola, sun-dried tomatoes, baby spinach",
+          "image": "/img/etlap/feher-pizzak-bresaola.webp"
+        },
+        {
+          "name": "SZARVASGOMBÁS",
+          "price": 4890,
+          "desc": "szarvasgomba, kecskesajt, méz, pirított dió, szarvasgombás sajt, extra szűz olivaolaj",
+          "descEn": "truffle, goat cheese, honey, toasted walnuts, truffle cheese, extra virgin truffle olive oil",
+          "image": "/img/etlap/feher-pizzak-szarvasgombas.webp"
+        },
+        {
+          "name": "DOLCE VITA",
+          "price": 4890,
+          "desc": "fior di latte, pármai sonka, sült barack, pirított mandula, rukkola",
+          "descEn": "fior di latte, parma ham, baked peach, toasted almonds, arugula",
+          "image": "/img/etlap/feher-pizzak-dolce-vita.webp"
+        },
+        {
+          "name": "KÓSTOLD MEG!",
+          "price": 4890,
+          "desc": "levegőn szárított mangalicasonka, kecskesajt, otelló szőlő zselé, pirított dió, extra szűz olivaolaj",
+          "descEn": "fior di latte, air-dried mangalica ham, goat cheese, otello grape jelly, toasted walnuts, extra virgin olive oil",
+          "image": "/img/etlap/feher-pizzak-kostold-meg.webp"
+        },
+        {
+          "name": "TONHALAS",
+          "price": 4390,
+          "desc": "tonhal, lilahagyma, olivabogyó, kapribogyó",
+          "descEn": "fior di latte, tuna, red onion, olives, capers",
+          "image": "/img/etlap/feher-pizzak-tonhalas.webp"
+        },
+        {
+          "name": "COPPA",
+          "price": 4190,
+          "desc": "Fior di latte, coppa tarja, koktél paradicsom, kapribogyó",
+          "descEn": "fior di latte, coppa ribs, cocktail tomatoes, capers",
+          "image": "/img/etlap/feher-pizzak-coppa.webp"
+        }
+      ]
+    },
+    {
+      "slug": "extra-feltetek",
+      "name": "Extra feltétek",
+      "items": [
+        {
+          "name": "PARADICSOMSZÓSZ",
+          "price": 500
+        },
+        {
+          "name": "FIOR DI LATTE",
+          "price": 700
+        },
+        {
+          "name": "MOZZARELLA GOLYÓ",
+          "price": 900
+        },
+        {
+          "name": "BIVALY MOZZARELLA",
+          "price": 1790
+        },
+        {
+          "name": "BURRATA",
+          "price": 1990
+        },
+        {
+          "name": "GORGONZOLA",
+          "price": 700
+        },
+        {
+          "name": "PARMEZÁN",
+          "price": 700
+        },
+        {
+          "name": "KECSKESAJT",
+          "price": 900
+        },
+        {
+          "name": "VEGÁN SAJT",
+          "price": 800
+        },
+        {
+          "name": "LILAHAGYMA",
+          "price": 600
+        },
+        {
+          "name": "PEPPERONI PAPRIKA",
+          "price": 700,
+          "desc": "csemege"
+        },
+        {
+          "name": "OLÍVABOGYÓ",
+          "price": 600
+        },
+        {
+          "name": "KAPRIBOGYÓ",
+          "price": 600
+        },
+        {
+          "name": "RUKKOLA",
+          "price": 500
+        },
+        {
+          "name": "GOMBA",
+          "price": 800
+        },
+        {
+          "name": "SONKA",
+          "price": 800
+        },
+        {
+          "name": "SZALÁMI",
+          "price": 800
+        },
+        {
+          "name": "PÁRMAI SONKA",
+          "price": 1690
+        },
+        {
+          "name": "RÁK",
+          "price": 2490
+        },
+        {
+          "name": "TONHAL",
+          "price": 1590
+        },
+        {
+          "name": "MORTADELLA",
+          "price": 800
+        },
+        {
+          "name": "CSIRKEMELL CSÍKOK",
+          "price": 1590
+        }
+      ]
+    },
+    {
+      "slug": "romai-pizzak",
+      "name": "Római pizzák",
+      "subtitle": [
+        "TAGLIO – SZELETELT PIZZÁK – KÍVÜL ROPPANÓ, BELÜL PEDIG PUHA ÉS LEVEGŐS"
+      ],
+      "items": [
+        {
+          "name": "MARGHERITA",
+          "desc": "10×20 cm-es téglalapra vágott pizzaszelet",
+          "image": "/img/etlap/romai-pizzak-margherita.webp"
+        },
+        {
+          "name": "SOKSAJTOS",
+          "desc": "10×20 cm-es téglalapra vágott pizzaszelet",
+          "image": "/img/etlap/romai-pizzak-soksajtos.webp"
+        },
+        {
+          "name": "SONKÁS",
+          "desc": "10×20 cm-es téglalapra vágott pizzaszelet",
+          "image": "/img/etlap/romai-pizzak-sonkas.webp"
+        },
+        {
+          "name": "SZALÁMIS",
+          "desc": "10×20 cm-es téglalapra vágott pizzaszelet",
+          "image": "/img/etlap/romai-pizzak-szalamis.webp"
+        },
+        {
+          "name": "GOMBÁS",
+          "desc": "10×20 cm-es téglalapra vágott pizzaszelet",
+          "image": "/img/etlap/romai-pizzak-gombas.webp"
+        },
+        {
+          "name": "SZARVASGOMBÁS",
+          "desc": "10×20 cm-es téglalapra vágott pizzaszelet",
+          "image": "/img/etlap/romai-pizzak-szarvasgombas.webp"
+        },
+        {
+          "name": "ZÖLDSÉGES",
+          "desc": "10×20 cm-es téglalapra vágott pizzaszelet",
+          "image": "/img/etlap/romai-pizzak-zoldseges.webp"
+        },
+        {
+          "name": "MORTADELLÁS TÖLTÖTT",
+          "desc": "10×20 cm-es téglalapra vágott pizzaszelet",
+          "image": "/img/etlap/romai-pizzak-mortadellas-toltott.webp"
+        },
+        {
+          "name": "MANGALICA SONKÁS",
+          "desc": "10×20 cm-es téglalapra vágott pizzaszelet",
+          "image": "/img/etlap/romai-pizzak-mangalica-sonkas.webp"
+        }
+      ],
+      "priceRange": "1090–1 690 Ft"
+    },
+    {
+      "slug": "eloetelek",
+      "name": "Előételek",
+      "subtitle": [
+        "Pizzakenyérrel"
+      ],
+      "items": [
+        {
+          "name": "BRUSCHETTA",
+          "price": 1790,
+          "desc": "paradicsom, lilahagyma, parmezán, vörösborecet, extra szűz olivaolaj, római pizzaszeleten",
+          "descEn": "tomato, red onion, parmesan, red wine vinegar, extra virgin olive oil, on a Roman pizza slice"
+        },
+        {
+          "name": "RAGU BOLOGNESE",
+          "price": 2890,
+          "desc": "házi bolognai ragu",
+          "descEn": "homemade bolognese ragu"
+        },
+        {
+          "name": "CAPRESE",
+          "price": 2490,
+          "desc": "mozzarella, paradicsom, rukkola, extra szűz olivaolaj, balzsamecet",
+          "descEn": "mozzarella, tomato, arugula, extra virgin olive oil, balsamic vinegar"
+        },
+        {
+          "name": "PÁRMAI SONKA",
+          "price": 2990,
+          "desc": "pármai sonka, rukkola, koktélparadicsom, balzsamecet, extra szűz olivaolaj",
+          "descEn": "parma ham, arugula, cherry tomatoes, balsamic vinegar, extra virgin olive oil"
+        },
+        {
+          "name": "BURRATA",
+          "price": 3490,
+          "desc": "burrata, rukkola, koktélparadicsom, balzsamecet, extra szűz olivaolaj",
+          "descEn": "burrata, arugula, cherry tomatoes, balsamic vinegar, extra virgin olive oil"
+        },
+        {
+          "name": "MEDITERRÁN ANTIPASTI",
+          "price": 3990,
+          "desc": "pármai sonka, szalámi, vegyes olivabogyó, aszalt paradicsom, gorgonzola, füstölt sajt, balzsamecet, rukkola, koktélparadicsom",
+          "descEn": "Parma ham, salami, mixed olives, sun-dried tomatoes, gorgonzola, smoked cheese, arugula, cherry tomatoes, balsamic vinegar"
+        },
+        {
+          "name": "SERPENYŐS GARNÉLA",
+          "price": 4490,
+          "desc": "királyrák, koktélparadicsom, fokhagyma, vaj, petrezselyem, chili",
+          "descEn": "king prawns, cherry tomatoes, garlic, butter, parsley, chili"
+        }
+      ]
+    },
+    {
+      "slug": "levesek",
+      "name": "Levesek",
+      "items": [
+        {
+          "name": "TOSZKÁN PARADICSOMLEVES - TUSCAN TOMATO SOUP",
+          "price": 1590,
+          "desc": "paradicsom, angol zeller, fokhagyma, vöröshagyma, bazsalikom",
+          "descEn": "tomatoes, english celery, garlic, yellow onion, basil"
+        },
+        {
+          "name": "NAPI LEVES - DAILY SOUP",
+          "priceText": "érdeklődj!"
+        }
+      ]
+    },
+    {
+      "slug": "hazi-tesztak",
+      "name": "Házi tészták",
+      "items": [
+        {
+          "name": "LASAGNE",
+          "price": 4490,
+          "desc": "paradicsomos húsragu, besamel mártás, parmezán",
+          "descEn": "tomato meat ragout, bechamel sauce, parmesan"
+        },
+        {
+          "name": "LAZACOS LASAGNE",
+          "price": 5190,
+          "desc": "füstölt lazac, besamel mártás, spenót, paradicsom, parmezán",
+          "descEn": "smoked salmon, bechamel sauce, spinach, tomato, Parmesan"
+        },
+        {
+          "name": "BOLOGNAI SZÉLESMETÉLT",
+          "price": 3690,
+          "desc": "házi bolognai ragu, parmezán",
+          "descEn": "home made bolognese ragout, parmesan",
+          "image": "/img/etlap/hazi-tesztak-bolognai-szelesmetelt.webp"
+        },
+        {
+          "name": "CARBONARA",
+          "price": 4190,
+          "desc": "pirított guanciale, tojás, pecorino",
+          "descEn": "fried guanciale, eggs, pecorino",
+          "image": "/img/etlap/hazi-tesztak-carbonara.webp"
+        },
+        {
+          "name": "LAZACOS SZÉLESMETÉLT",
+          "price": 5490,
+          "desc": "paradicsom, tejszín, lazac, spenót",
+          "descEn": "cherry tomato, cream, salmon, spinach, english celery",
+          "image": "/img/etlap/hazi-tesztak-lazacos-szelesmetelt.webp"
+        },
+        {
+          "name": "KOLBÁSZOS STROZZAPRETI",
+          "price": 4990,
+          "desc": "paradicsomszósz, szürkemarha kolbász, mangalica szalonna, pecorino, lilahagyma",
+          "descEn": "tomato sauce, Hungarian gray steppe",
+          "image": "/img/etlap/hazi-tesztak-kolbaszos-strozzapreti.webp"
+        },
+        {
+          "name": "SÜTŐTÖKÖS GNOCCHI",
+          "price": 4290,
+          "desc": "házi gnocchi, sütőtök, pirított coppa tarja, parmezán, tökmag",
+          "descEn": "pumpkin gnocchi – homemade gnocchi, pumpkin, roasted Coppa ribs, parmesan, pumpkin seeds",
+          "image": "/img/etlap/hazi-tesztak-sutotokos-gnocchi.webp"
+        },
+        {
+          "name": "KEMENCÉS SAJTOS GNOCCHI",
+          "price": 4290,
+          "desc": "parmezán, gouda sajt, füstölt sajt, tejszín",
+          "descEn": "parmesan, gouda cheese, smoked cheese, cream",
+          "image": "/img/etlap/hazi-tesztak-kemences-sajtos-gnocchi.webp"
+        },
+        {
+          "name": "SPAGETTI NERO",
+          "price": 5890,
+          "desc": "királyrák, homár vaj, cukkini, tintahal tintával színezett spagetti",
+          "descEn": "king prawns, lobster butter, zucchini, spaghetti colored with squid ink"
+        },
+        {
+          "name": "SZICÍLIAI SZÉLESMETÉLT",
+          "price": 3890,
+          "desc": "paradicsomszósz, sült padlizsán, szardella, parmezán, koktélparadicsom",
+          "descEn": "tomato sauce, fried eggplant, anchovies, parmesan, cherry tomatoes",
+          "image": "/img/etlap/hazi-tesztak-sziciliai-szelesmetelt.webp"
+        },
+        {
+          "name": "CSIRKÉS ALFREDO",
+          "price": 4390,
+          "desc": "Szélesmetélt, roston csirkemell, fokhagyma, vaj, parmezán",
+          "descEn": "Tagliatelle, grilled chicken breast, garlic, butter, parmesan",
+          "image": "/img/etlap/hazi-tesztak-csirkes-alfredo.webp"
+        },
+        {
+          "name": "SALTIMBOCCA",
+          "price": 5990,
+          "desc": "SNIDLINGES GNOCCHIVAL - borjúszelet, pármai sonka, zsálya, vaj, snidling, parmezán",
+          "descEn": "WITH CHIVE GNOCCHI - veal slices, parma ham, sage, butter, chives, parmesan"
+        },
+        {
+          "name": "ARRABIATA",
+          "price": 3790,
+          "desc": "paradicsomszósz, koktélparadicsom, chili, parmezán",
+          "descEn": "tomato sauce, cherry tomatoes, chili, parmesan",
+          "image": "/img/etlap/hazi-tesztak-arrabiata.webp"
+        },
+        {
+          "name": "TONHALAS SPAGETTI",
+          "price": 5190,
+          "desc": "paradicsomszósz, tonhal, olivabogyó, kapribogyó, parmezán",
+          "descEn": "tomato sauce, tuna, olives, capers, parmesan, cherry tomatoes, red onions",
+          "image": "/img/etlap/hazi-tesztak-tonhalas-spagetti.webp"
+        },
+        {
+          "name": "ZÖLDSÉGES MAKARÓNI",
+          "price": 3890,
+          "desc": "paradicsomszósz, grillezett cukkini, padlizsán, kalifornia paprika, lilahagyma, gomba, koktélparadicsom",
+          "descEn": "tomato sauce, grilled zucchini, eggplant, bell pepper, red onion, mushroom, cherry tomatoes",
+          "image": "/img/etlap/hazi-tesztak-zoldseges-makaroni.webp"
+        },
+        {
+          "name": "GOMBÁS STROZZAPRETI",
+          "price": 4190,
+          "desc": "vargánya és csiperke gomba, tejszín",
+          "descEn": "porcini and champignon mushrooms, cream",
+          "image": "/img/etlap/hazi-tesztak-gombas-strozzapreti.webp"
+        },
+        {
+          "name": "GORGONZOLÁS GNOCCHI",
+          "price": 3990,
+          "desc": "gorgonzola, pirított dió, tejszín, parmezán",
+          "descEn": "gorgonzola, toasted walnuts, cream, Parmesan"
+        },
+        {
+          "name": "GNOCCHI SORRENTINA",
+          "price": 3890,
+          "desc": "paradicsomszósz, koktélparadicsom, tejszín, mini mozzarella golyó",
+          "descEn": "tomato sauce, cherry tomatoes, cream, mini mozzarella balls"
+        }
+      ],
+      "notes": [
+        "Tésztáinkat gluténmentes pennével is kérheted! +200 Ft"
+      ]
+    },
+    {
+      "slug": "salatak",
+      "name": "Saláták",
+      "subtitle": [
+        "PIZZAKENYÉRREL"
+      ],
+      "items": [
+        {
+          "name": "ZÖLD",
+          "price": 1890,
+          "desc": "vegyes saláta, kalifornia paprika, koktélparadicsom, olasz dresszinggel - variálható az extrákkal",
+          "descEn": "mixed salad, bell pepper, cherry tomato, red onion, balsamic vinegar, with Italian dressing - can be varied with extras",
+          "image": "/img/etlap/salatak-zold.webp"
+        },
+        {
+          "name": "CÉZÁR",
+          "price": 3590,
+          "desc": "vegyes saláta, cézár öntet, parmezán, pirított guanciale, pirított kenyérkocka",
+          "descEn": "mixed salad, caesar sauce, parmesan, roasted guanciale, toasted bread cubes",
+          "image": "/img/etlap/salatak-cezar.webp",
+          "extra": "Rákkal is kérhető: 4 490 Ft"
+        },
+        {
+          "name": "TONHAL",
+          "price": 3690,
+          "desc": "zöld saláta, kalifornia paprika, koktélparadicsom, tonhal, kapribogyó, olajbogyó, tojás, mustáros dresszing",
+          "descEn": "mixed salad, bell pepper, cherry tomatoes, tuna, capers, olives, boiled eggs, red onions, honey-mustard dressing, balsamic vinegar",
+          "image": "/img/etlap/salatak-tonhal.webp"
+        },
+        {
+          "name": "LA ZUCCA",
+          "price": 3290,
+          "desc": "grillezett sütőtök, vegyes saláta, kaliforniai paprika, pikáns uborkás dresszing, parmezán",
+          "descEn": "grilled pumpkin mixed salad, bell pepper, zesty cucumber dressing, parmesan",
+          "image": "/img/etlap/salatak-la-zucca.webp"
+        },
+        {
+          "name": "KRÉM",
+          "price": 3390,
+          "desc": "BALZSAMOS NARANCSOS KÖRTÉS SALÁTA DIÓVAL ÉS KECSKESAJTTAL vegyes saláta, balzsamos narancsos dresszing, pirított dió, kecskesajt, körte, balzsamecet",
+          "descEn": "BALSAMIC ORANGE AND PEAR SALAD WITH WALNUTS AND GOAT CHEESE mixed salad, yogurt-orange dressing, roasted walnuts, goat cheese, pear, balsamic vinegar",
+          "image": "/img/etlap/salatak-krem.webp"
+        },
+        {
+          "name": "RÁK",
+          "price": 4390,
+          "desc": "zöld saláta, kalifornia paprika, koktélparadicsom, grillezett garnéla farok",
+          "descEn": "mixed salad, bell pepper, cherry tomato, red onions, grilled shrimp tail, balsamic vinegar",
+          "image": "/img/etlap/salatak-rak.webp"
+        },
+        {
+          "name": "LAZACOS AVOKÁDÓS",
+          "price": 3990,
+          "desc": "vegyes saláta, limeos avokádó krém, füstölt lazac, cékla chips, fekete szezámmag",
+          "descEn": "mixed salad, lime avocado cream, smoked salmon, beetroot chips, black sesame seeds",
+          "image": "/img/etlap/salatak-lazacos-avokados.webp"
+        }
+      ]
+    },
+    {
+      "slug": "desszertek",
+      "name": "Desszertek",
+      "items": [
+        {
+          "name": "TIRAMISU POHÁRKRÉM",
+          "price": 1500
+        },
+        {
+          "name": "CREMA GIALLA",
+          "price": 2390,
+          "desc": "nápolyi pizzatészta, sárgakrém, csokis öntet",
+          "descEn": "neapolitan pizza dough, pastry cream, chocolate sauce"
+        },
+        {
+          "name": "CANNOLI",
+          "price": 1550,
+          "desc": "vaníliás, málnás, pisztáciás, gesztenyés"
+        },
+        {
+          "name": "MACARON",
+          "price": 490
+        },
+        {
+          "name": "NAPI DESSZERT",
+          "priceText": "érdeklődj!"
+        }
+      ]
+    },
+    {
+      "slug": "kavek",
+      "name": "Kávék",
+      "items": [
+        {
+          "name": "RISTRETTO",
+          "price": 650
+        },
+        {
+          "name": "ESPRESSO",
+          "price": 650
+        },
+        {
+          "name": "ESPRESSO MACCHIATO",
+          "price": 750
+        },
+        {
+          "name": "DOPPIO",
+          "price": 1300
+        },
+        {
+          "name": "AMERICANO",
+          "price": 700
+        },
+        {
+          "name": "CAPPUCCINO",
+          "price": 850
+        },
+        {
+          "name": "LATTE",
+          "price": 990
+        },
+        {
+          "name": "MELANGE",
+          "price": 1100
+        },
+        {
+          "name": "TEA",
+          "price": 1100,
+          "desc": "fekete, menta, gyümölcs"
+        }
+      ],
+      "notes": [
+        "Kávéink koffeinmentesen is kérhetők +100 Ft",
+        "Tejeskávéink laktózmentesen is kérhetőek. Kókusztej vagy mandulatej +150 Ft"
+      ]
+    },
+    {
+      "slug": "uditok",
+      "name": "Üdítők",
+      "items": [
+        {
+          "name": "COCA-COLA, COCA-COLA ZERO",
+          "price": 790,
+          "desc": "0,25l"
+        },
+        {
+          "name": "KINLEY TONIC, GYÖMBÉR",
+          "price": 790,
+          "desc": "0,25l"
+        },
+        {
+          "name": "ORANSODA, ORANSODA ZERO",
+          "price": 790,
+          "desc": "0,25l"
+        },
+        {
+          "name": "LEMONSODA, LEMONSODA ZERO",
+          "price": 790,
+          "desc": "0,33l"
+        },
+        {
+          "name": "MOJITO SODA",
+          "price": 790,
+          "desc": "0,33l"
+        },
+        {
+          "name": "ICE TEA BARACK",
+          "price": 790,
+          "desc": "0,33l"
+        },
+        {
+          "name": "CAPPY",
+          "price": 790,
+          "desc": "0,25l - őszibarack, alma, narancs"
+        },
+        {
+          "name": "HÁZI LIMONÁDÉ",
+          "price": 1200,
+          "desc": "0,5l - citrusfélékkel"
+        },
+        {
+          "name": "ÍZESÍTETT HÁZI LIMONÁDÉ",
+          "price": 1400,
+          "desc": "0,5l - meggy, eper, málna, bodza"
+        },
+        {
+          "name": "SZÖRP 0,3l",
+          "price": 600,
+          "desc": "meggy, eper, málna, bodza"
+        },
+        {
+          "name": "SZÖRP 0,5l",
+          "price": 890,
+          "desc": "meggy, eper, málna, bodza"
+        }
+      ],
+      "notes": [
+        "*dobozos üdítők elviteli díja +50 Ft"
+      ]
+    },
+    {
+      "slug": "asvanyviz",
+      "name": "Ásványvíz",
+      "items": [
+        {
+          "name": "VIS VITALIS",
+          "price": 790,
+          "desc": "szénsavas ásványvíz 0.4l"
+        },
+        {
+          "name": "VIS VITALIS",
+          "price": 790,
+          "desc": "mentes ásványvíz 0.4l"
+        },
+        {
+          "name": "KRÉM SZÉNSAVAS",
+          "price": 650,
+          "desc": "szűrt BWT szénsavas víz hozzáadott magnéziummal 0.5l"
+        },
+        {
+          "name": "KRÉM MENTES",
+          "price": 650,
+          "desc": "szűrt BWT víz hozzáadott magnéziummal 0.5l"
+        }
+      ]
+    },
+    {
+      "slug": "rovid-italok",
+      "name": "Rövid italok",
+      "items": [
+        {
+          "name": "JAMESON",
+          "price": 1300,
+          "desc": "0.04l"
+        },
+        {
+          "name": "FINLANDIA",
+          "price": 1200,
+          "desc": "0.04l"
+        },
+        {
+          "name": "BACARDI",
+          "price": 1200,
+          "desc": "0.04l"
+        },
+        {
+          "name": "BEEFEATER",
+          "price": 1200,
+          "desc": "0.04l"
+        },
+        {
+          "name": "GRAPPA",
+          "price": 2000,
+          "desc": "0.04l"
+        },
+        {
+          "name": "LIMONCELLO",
+          "price": 1200,
+          "desc": "0.04l"
+        },
+        {
+          "name": "DISARONNO AMARETTO",
+          "price": 1200,
+          "desc": "0.04l"
+        },
+        {
+          "name": "JÄGERMEISTER",
+          "price": 1200,
+          "desc": "0.04l"
+        },
+        {
+          "name": "APEROL SPRITZ",
+          "price": 2050
+        }
+      ]
+    },
+    {
+      "slug": "sorok",
+      "name": "Sörök",
+      "items": [
+        {
+          "name": "PERONI CSAPOLT",
+          "price": 960,
+          "desc": "0,2l"
+        },
+        {
+          "name": "PERONI CSAPOLT",
+          "price": 1600,
+          "desc": "0,5l"
+        },
+        {
+          "name": "BIRRA MORETTI",
+          "price": 1300,
+          "desc": "PRÉMIUM OLASZ LÁGER 0.33l"
+        },
+        {
+          "name": "PERONI ALKOHOL MENTES",
+          "price": 1100,
+          "desc": "0.33l"
+        },
+        {
+          "name": "DREHER",
+          "price": 1100,
+          "desc": "0.3l"
+        }
+      ]
+    },
+    {
+      "slug": "magyar-borok",
+      "name": "Magyar borok",
+      "items": [
+        {
+          "name": "DUBICZ-IRSAI OLIVÉR",
+          "price": 1000,
+          "desc": "0,1l"
+        },
+        {
+          "name": "DUBICZ-IRSAI OLIVÉR",
+          "price": 7500,
+          "desc": "0,75l"
+        },
+        {
+          "name": "LAPOSA/BADACSONY, ILLATOS 2026 MUSKOTÁLY",
+          "price": 1000,
+          "desc": "0,1l"
+        },
+        {
+          "name": "LAPOSA/BADACSONY, ILLATOS 2026 MUSKOTÁLY",
+          "price": 7500,
+          "desc": "0,75l"
+        },
+        {
+          "name": "LAPOSA/BADACSONY, ROSÉ 2026 KÉKFRANKOS",
+          "price": 1000,
+          "desc": "0,1l"
+        },
+        {
+          "name": "LAPOSA/BADACSONY, ROSÉ 2026 KÉKFRANKOS",
+          "price": 8250,
+          "desc": "0,75l"
+        },
+        {
+          "name": "MERLOT (VÖRÖS) 2025 / HEIMANN, SZEKSZÁRD",
+          "price": 1100,
+          "desc": "0,1l"
+        },
+        {
+          "name": "MERLOT (VÖRÖS) 2025 / HEIMANN, SZEKSZÁRD",
+          "price": 8250,
+          "desc": "0,75l"
+        }
+      ]
+    },
+    {
+      "slug": "olasz-borok",
+      "name": "Olasz borok",
+      "items": [
+        {
+          "name": "TEANUM-PINOT GRIGIO",
+          "price": 8900,
+          "desc": "0,75l"
+        },
+        {
+          "name": "PINOT GRIGIO / OMBRE (Ecologico)",
+          "price": 9750,
+          "desc": "0,75l"
+        },
+        {
+          "name": "TRULLI-PRIMITIVO LUCALE",
+          "price": 10090,
+          "desc": "0,75l"
+        }
+      ]
+    },
+    {
+      "slug": "habzo-borok",
+      "name": "Prosecco, habzó borok",
+      "items": [
+        {
+          "name": "BORGO MOLINO SPUMANTE BLANC DE BLANCS",
+          "price": 7500,
+          "desc": "0,75l"
+        },
+        {
+          "name": "BORGO MOLINO SPUMANTE BLANC DE BLANCS",
+          "price": 1000,
+          "desc": "0,15l"
+        },
+        {
+          "name": "LAMBRUSCO ROSSO CHIARLI",
+          "price": 7500,
+          "desc": "0,75l - édesbor"
+        },
+        {
+          "name": "PROSECCO BORTOLOMIOL PRIOR DOCG",
+          "price": 12750
+        }
+      ]
+    },
+    {
+      "slug": "bio-borok",
+      "name": "BIO borok",
+      "subtitle": [
+        "HISZTAMIN-, FRUKTÓZSZEGÉNY, KÉNMENTES, VEGÁN"
+      ],
+      "items": [
+        {
+          "name": "FREIGEIST SZÁRAZ FEHÉRBOR",
+          "price": 1800,
+          "desc": "0,1l - RAJNAI RIZLING ÉS ZÖLD VELTELINI"
+        },
+        {
+          "name": "FREIGEIST SZÁRAZ FEHÉRBOR",
+          "price": 13500,
+          "desc": "0,75l - RAJNAI RIZLING ÉS ZÖLD VELTELINI"
+        },
+        {
+          "name": "FREIGEIST SZÁRAZ VÖRÖSBOR",
+          "price": 1800,
+          "desc": "0,1l - ZWEIGELT ÉS RÁTHAY"
+        },
+        {
+          "name": "FREIGEIST SZÁRAZ VÖRÖSBOR",
+          "price": 13500,
+          "desc": "0,75l - ZWEIGELT ÉS RÁTHAY"
+        }
+      ]
+    }
+  ]
+}

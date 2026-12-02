@@ -1,0 +1,162 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import LunchBlock from '../components/LunchBlock.astro';
+import MenuItem from '../components/MenuItem.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import etlap from '../data/etlap.json';
+import kiemelt from '../data/kiemelt.json';
+import { ft } from '../lib/format.js';
+
+const homeCats = kiemelt.fooldalEtlap.map((sel) => {
+  const cat = etlap.categories.find((c) => c.slug === sel.kategoria);
+  return cat ? { ...cat, items: cat.items.slice(0, sel.db) } : null;
+}).filter(Boolean);
+const left = homeCats.filter((_, i) => i % 2 === 0);
+const right = homeCats.filter((_, i) => i % 2 === 1);
+const gallery = [3876, 3877, 3878, 3879, 3880, 3881, 3882, 3883].map((n) => `/img/gallery/home-${n}.webp`);
+---
+<Base
+  title="Krém Pizzéria – nápolyi és római pizza Székesfehérváron"
+  description="Autentikus nápolyi és római pizza 48 órás kovászos tésztából, házi tészták és heti ebédajánlat a székesfehérvári strand mellett. Asztalfoglalás: +36 20 55 44 888."
+>
+  <PageHero
+    badge="Székesfehérvár • Autentikus olasz pizza"
+    title="„ez más tészta”"
+    text="Autentikus nápolyi és római pizza kovászos eljárással, minimum 48 órás kelesztéssel és szenvedéllyel készült."
+    video="/video/hero.mp4"
+    poster="/video/hero-poster.webp"
+  >
+    <div class="btn-row">
+      <a class="btn" href={site.phoneHref}>Elvitelre {site.phone} <Icon name="chevron" /></a>
+      <a class="btn btn--ghost" href="/hazhozszallitas/">Házhozszállítás</a>
+    </div>
+  </PageHero>
+
+  <LunchBlock />
+
+  <section class="specials" style="background-image:url('/img/bg/specials.webp')" aria-labelledby="kulonleges-cim">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Krém Pizzéria</p>
+        <h2 class="h2" id="kulonleges-cim">Különlegességeink</h2>
+        <p class="lead">Friss alapanyagok, hosszú kelesztés, eredeti olasz inspiráció.</p>
+      </div>
+      <div class="cards">
+        {kiemelt.kulonlegessegek.map((d) => (
+          <article class="card">
+            <img class="card__img" src={d.kep} alt={d.nev} width="190" height="190" loading="lazy" decoding="async" />
+            <h3>{d.nev}</h3>
+            <p>{d.leiras}</p>
+            <p class="price">{ft(d.ar)}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="seasonal doodle" style="background-image:url('/img/bg/doodle-a.webp')" aria-labelledby="szezon-cim">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Krém Pizzéria</p>
+        <h2 class="h2" id="szezon-cim">Kiemelt ajánlataink</h2>
+        <p class="lead">Szezonális ízek, amelyeket most érdemes megkóstolni.</p>
+      </div>
+      <div class="alt-list">
+        {kiemelt.szezonalis.map((d) => (
+          <article class="alt-row">
+            <div class="alt-row__img"><img src={d.kep} alt={d.nev} width="390" height="390" loading="lazy" decoding="async" /></div>
+            <div class="alt-row__body">
+              <h3>{d.nev}</h3>
+              <p>{d.leiras}</p>
+              <p class="price">{ft(d.ar)}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="rolunk-cim">
+    <div class="about__body">
+      <p class="eyebrow">Rólunk</p>
+      <h2 class="h2 h2--lined h2--lined-first" id="rolunk-cim">Autentikus olasz pizza Székesfehérváron</h2>
+      <p>Egy éves előkészület után 2023 novemberében nyitottuk meg pizzériánkat Székesfehérváron, a városi strand melletti üzletházunkban.</p>
+      <p>Sokat gondolkodtunk az elnevezésen, végül a Krém Pizzéria nevet választottuk. A döntés egyértelmű volt: csapatunk ezen a néven már három cukrászdát üzemeltet a környéken, így a Krém név kapcsolatot teremt a cukrászdáinkkal, és egyben a termékeink minőségét is tükrözi.</p>
+      <p>Fő célunk, hogy kiváló minőségű pizzát készítsünk olasz hagyományok alapján, elsősorban eredeti olasz alapanyagokból, amelyeket kitűnő magyar termékekkel kombinálunk. Többek között a kecskesajtot az Etyeki Manufaktúrától, a szürkemarha szalámit pedig Szomor Dezső farmjáról szerezzük be.</p>
+      <p>Csapatunkból a Kovács testvérek, Patrik és Roland egy hónapra Nápolyba költöztek, ahol a híres Fabio Cristiano nápolyi pizzamester tanfolyamán tanulták meg az eredeti pizzakészítés titkait.</p>
+      <div class="about__features">
+        <div><h3>Nápolyi pizzák</h3><p>430–480 °C-os Morello Forni kemencében sülnek: a magas hőfok rövid sütési időt és a nápolyi hagyományokra jellemző állagot ad.</p></div>
+        <div><h3>Római (taglio) pizzák</h3><p>Tepsiben elősütjük, majd a 10×20 cm-es szeleteket a feltétekkel együtt 250 °C-on, 4–6 perc alatt sütjük készre: kívül roppanó, belül puha és levegős.</p></div>
+        <div><h3>48 órás kovászos tészta</h3><p>Saját receptúra, minimum 48 órán át tartó kovászos kelesztés – ezért ez valóban „más tészta”.</p></div>
+      </div>
+      <a class="btn" href="/etlap/">Teljes étlap <Icon name="chevron" /></a>
+    </div>
+    <div class="about__img"><img src="/img/about.webp" alt="A Krém Pizzéria terasza a székesfehérvári strand mellett" width="1200" height="1322" loading="lazy" decoding="async" /></div>
+  </section>
+
+  <section class="menu-sec" aria-labelledby="etlap-cim">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Étlapunk</p>
+        <h2 class="h2" id="etlap-cim">Fedezd fel teljes kínálatunkat</h2>
+        <p class="lead">Friss alapanyagok, hosszú kelesztés, eredeti olasz inspiráció.</p>
+      </div>
+      <div class="menu-cols">
+        {[left, right].map((col) => (
+          <div>
+            {col.map((cat) => cat && (
+              <div class="menu-cat">
+                <h3 class="menu-cat__title">{cat.name}</h3>
+                {cat.items.map((item) => <MenuItem item={item} showEn={false} />)}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div class="btn-row btn-row--center">
+        <a class="btn" href="/etlap/">Teljes étlap megtekintése <Icon name="chevron" /></a>
+        <a class="btn btn--ghost" href="/hazhozszallitas/">Házhozszállítás <Icon name="chevron" /></a>
+      </div>
+    </div>
+  </section>
+
+  {kiemelt.velemenyek.length > 0 && (
+    <section class="sec doodle" style="background-image:url('/img/bg/doodle-b.webp')" aria-labelledby="velemeny-cim">
+      <div class="container">
+        <div class="sec-head">
+          <p class="eyebrow">Vendégvélemények</p>
+          <h2 class="h2" id="velemeny-cim">Mit mondanak vendégeink?</h2>
+        </div>
+        <div class="reviews">
+          {kiemelt.velemenyek.map((r: any) => (
+            <figure class="review">
+              <p class="review__stars" aria-label={`${r.csillag ?? 5} csillag`}>{'★'.repeat(r.csillag ?? 5)}</p>
+              <blockquote>{r.szoveg}</blockquote>
+              <figcaption><b>{r.nev}</b>{r.forras && <span>{r.forras}</span>}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="gallery-sec doodle" style="background-image:url('/img/bg/doodle-b.webp')" aria-labelledby="galeria-cim">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Galéria</p>
+        <h2 class="h2" id="galeria-cim">Krém pillanatok</h2>
+        <p class="lead">Pillanatok a kemence mellől: frissen sütött pizzák, olasz hangulat és valódi élmények Székesfehérvár szívéből.</p>
+      </div>
+      <div class="gallery">
+        {gallery.map((src, i) => (
+          <figure><a href="/galeria/"><img src={src} alt={`Krém Pizzéria – galéria ${i + 1}`} width="700" height="700" loading="lazy" decoding="async" /></a></figure>
+        ))}
+      </div>
+      <div class="btn-row btn-row--center">
+        <a class="btn" href={site.phoneHref}>Asztalfoglalás <Icon name="chevron" /></a>
+      </div>
+    </div>
+  </section>
+</Base>

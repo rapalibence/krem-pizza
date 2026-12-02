@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import menu from '../data/heti-menu.json';
+import { ft } from '../lib/format.js';
+---
+<Base
+  title="Heti ebédajánlat"
+  description={`A Krém Pizzéria heti ebédajánlata (${menu.datum}): minden nap más leves és választható főétel hétköznap ${menu.ido} között, ${ft(menu.ar)}-ért.`}
+>
+  <PageHero
+    badge="Hétköznapi ebéd"
+    title="Ebédajánlat"
+    text="Finom és friss ebédajánlat minden hétköznapra."
+    image="/img/bg/hero-ebedajanlat.webp"
+  />
+
+  <section class="sec sec--alt" id="tartalom" aria-labelledby="heti-cim">
+    <div class="container" style="max-width:1120px">
+      <div class="sec-head">
+        <h2 class="h2" id="heti-cim">Heti ebédajánlat</h2>
+      </div>
+      <div class="lunch-info">
+        <span><Icon name="calendar" /> {menu.datum}</span>
+        <span><Icon name="clock" /> Hétköznap {menu.ido}</span>
+        <span>Leves + főétel: <b class="price">{ft(menu.ar)}</b></span>
+      </div>
+
+      <table class="wtable" data-week-start={menu.hetfo}>
+        <caption>Napi leves</caption>
+        <thead><tr><th scope="col">Nap</th><th scope="col">Leves</th></tr></thead>
+        <tbody>
+          {menu.levesek.map((l, i) => (
+            <tr data-day={i + 1}><td class="day">{l.nap}</td><td class="dish">{l.nev}</td></tr>
+          ))}
+        </tbody>
+      </table>
+
+      <table class="wtable">
+        <caption>Választható főétel <span style="font-family:var(--f-body);font-size:18px;color:var(--c-muted);font-weight:400">– egész héten</span></caption>
+        <thead><tr><th scope="col">Főétel</th><th scope="col" style="text-align:right">Ár</th></tr></thead>
+        <tbody>
+          {menu.foetelek.map((f) => (
+            <tr><td class="dish">{f.nev}{f.megj && <small>{f.megj}</small>}</td><td style="text-align:right;white-space:nowrap">{ft(menu.ar)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+
+      <p class="lunch-notes">{menu.megjegyzesek.join(' ')}</p>
+      <div class="btn-row btn-row--center" style="margin-top:36px">
+        <a class="btn" href={site.phoneHref}>Asztalfoglalás <Icon name="chevron" /></a>
+        <a class="btn btn--ghost" href="/etlap/">À la carte étlap <Icon name="chevron" /></a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Highlight today's soup when the menu belongs to the current week
+    const table = document.querySelector<HTMLTableElement>('[data-week-start]');
+    if (table) {
+      const start = new Date(table.dataset.weekStart + 'T00:00:00');
+      const now = new Date();
+      const diff = Math.floor((now.getTime() - start.getTime()) / 86400000);
+      if (diff >= 0 && diff < 5) table.querySelector(`tr[data-day="${diff + 1}"]`)?.classList.add('is-today');
+    }
+  </script>
+</Base>

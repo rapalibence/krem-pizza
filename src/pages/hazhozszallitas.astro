@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+---
+<Base
+  title="Házhozszállítás és elvitel"
+  description="Rendeld meg kedvenc pizzádat telefonon elvitelre (+36 20 55 44 888), vagy kérd házhoz a Wolton keresztül a székesfehérvári Krém Pizzériából."
+>
+  <PageHero
+    badge="Elvitel és kiszállítás"
+    title="Házhozszállítás"
+    text="Frissen készített kedvenceink gyorsan és melegen érkeznek hozzád."
+    image="/img/bg/hero-hazhozszallitas.webp"
+  />
+
+  <section class="sec" id="tartalom">
+    <div class="container" style="max-width:1280px">
+      <div class="feature-row">
+        <div>
+          <h2 class="h2 h2--lined h2--lined-first">Rendelj közvetlenül tőlünk, és vidd haza</h2>
+          <p>Válaszd ki az <a href="/etlap/">étlapról</a> azt az ételt, amit szeretnél, hívd a <a href={site.phoneHref}>{site.phone}</a> telefonszámot, rendeld meg, és mondd meg, mikor tudsz érte jönni. Munkatársaink a megadott időpontra elkészítik neked az ételt. Az átvétel idejére parkolhatsz a Krém Pizza előtti parkolók valamelyikében vagy az áruszállító parkolóhelyen.</p>
+          <a class="btn" href={site.phoneHref}>Hívás: {site.phone} <Icon name="chevron" /></a>
+        </div>
+        <div class="feature-row__img"><img src="/img/delivery-pickup.webp" alt="Elvitelre csomagolt Krém pizza átadása" width="900" height="757" loading="lazy" decoding="async" /></div>
+      </div>
+      <div class="feature-row feature-row--rev">
+        <div>
+          <h2 class="h2 h2--lined h2--lined-first">Rendelj a Wolton keresztül, és kiszállítják neked</h2>
+          <p>Ha nincs időd eljönni hozzánk, akkor is megrendelheted kedvenc ételedet a Krém Pizzériából: rendelj a Wolt Krém Pizzéria <a href={site.wolt} target="_blank" rel="noopener">étlapjáról</a>. Ebben az esetben a Wolt munkatársai szállítják házhoz a rendelésedet.</p>
+          <a class="btn" href={site.wolt} target="_blank" rel="noopener">Rendelés a Wolton <Icon name="chevron" /></a>
+        </div>
+        <div class="feature-row__img"><img src="/img/delivery-wolt.webp" alt="Wolt futár a Krém Pizzéria rendelésével" width="900" height="757" loading="lazy" decoding="async" /></div>
+      </div>
+      <p class="lunch-notes" style="margin-top:20px">{site.serviceNote}</p>
+    </div>
+  </section>
+</Base>

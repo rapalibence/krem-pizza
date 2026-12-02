@@ -1,0 +1,120 @@
+---
+import '@fontsource/outfit/400.css';
+import '@fontsource/outfit/500.css';
+import '@fontsource/outfit/600.css';
+import '@fontsource/outfit/700.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/600.css';
+import '@fontsource/damion/400.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactBand from '../components/ContactBand.astro';
+import VideoBand from '../components/VideoBand.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  contactBand?: boolean;
+  noindex?: boolean;
+}
+const { title, description, image = '/img/og.jpg', contactBand = true, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const fullTitle = title.includes('Krém') ? title : `${title} – Krém Pizzéria Székesfehérvár`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: site.name,
+  url: site.url,
+  image: `${site.url}/img/og.jpg`,
+  logo: `${site.url}/img/logo.png`,
+  telephone: site.phone.replace(/\s/g, ''),
+  email: site.email,
+  servesCuisine: ['Olasz', 'Pizza', 'Nápolyi pizza'],
+  priceRange: '$$',
+  menu: `${site.url}/etlap/`,
+  acceptsReservations: true,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    postalCode: site.address.zip,
+    addressCountry: 'HU',
+  },
+  openingHoursSpecification: site.hours.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.schema,
+    opens: h.open,
+    closes: h.close,
+  })),
+  sameAs: [site.facebook, site.instagram],
+};
+---
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="hu_HU" />
+    <meta property="og:site_name" content="Krém Pizzéria" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, site.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#tartalom">Ugrás a tartalomhoz</a>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    {contactBand && <ContactBand />}
+    {contactBand && <VideoBand />}
+    <Footer />
+    <a class="back-top" href="#" aria-label="Vissza a lap tetejére"><Icon name="chevron" /></a>
+
+    <script>
+      // Lazy-load decorative videos: only on wide screens, never with reduced motion or data saver.
+      const canPlay =
+        window.matchMedia('(min-width: 768px)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        !(navigator as any).connection?.saveData;
+      const videos = document.querySelectorAll<HTMLVideoElement>('video[data-src]');
+      if (canPlay && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            const v = e.target as HTMLVideoElement;
+            if (e.isIntersecting) {
+              if (!v.src) { v.src = v.dataset.src || ''; }
+              v.play().catch(() => {});
+            } else if (v.src) {
+              v.pause();
+            }
+          });
+        }, { rootMargin: '200px' });
+        videos.forEach((v) => io.observe(v));
+      }
+      // Back-to-top button
+      const top = document.querySelector('.back-top');
+      const onScroll = () => top?.classList.toggle('is-visible', window.scrollY > 900);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    </script>
+  </body>
+</html>

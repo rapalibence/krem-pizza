@@ -1,0 +1,27 @@
+---
+// Google Maps loads only after a click, so the site sets no third-party cookies by default.
+import site from '../data/site.json';
+interface Props { class?: string; }
+const { class: className } = Astro.props;
+---
+<div class:list={['map', className]} style="background-image:url('/img/bg/contact.webp')">
+  <div class="map__load">
+    <button class="btn" type="button" data-map-src={site.mapsEmbed}>Térkép betöltése</button>
+    <p>A térkép a Google Maps szolgáltatásból töltődik be. <a href={site.mapsUrl} target="_blank" rel="noopener">Megnyitás a Google Térképen</a></p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-map-src]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const box = btn.closest('.map');
+      if (!box) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = btn.dataset.mapSrc || '';
+      iframe.title = 'Krém Pizzéria a térképen';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      box.replaceChildren(iframe);
+    });
+  });
+</script>

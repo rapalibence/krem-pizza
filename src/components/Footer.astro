@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import { NAV } from '../data/nav.js';
+import site from '../data/site.json';
+const path = Astro.url.pathname;
+const year = new Date().getFullYear();
+const LEGAL = [
+  { href: '/privacy-policy/', label: 'Adatvédelmi tájékoztató' },
+  { href: '/sutik-cookie-k-hasznalatanak-szabalyzata/', label: 'Sütik, cookie-k használatának szabályzata' },
+  { href: '/honlapuzemelteto/', label: 'Honlapüzemeltető' },
+  { href: '/docs/adattorlesi-kerelem.pdf', label: 'Adattörlési kérelem (PDF)' },
+];
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-col footer-col--brand">
+        <a class="logo" href="/"><img src="/img/logo.png" alt="Krém Pizzéria" width="156" height="80" loading="lazy" /></a>
+        <p>Pizzéria, {site.address.city},<br />{site.address.street}</p>
+        <a class="tel" href={site.phoneHref}>T. {site.phone}</a>
+        <div class="hours-card">
+          <h2>Nyitvatartás</h2>
+          <dl>
+            {site.hours.map((h) => (
+              <>
+                <dt>{h.label}:</dt>
+                <dd>{h.open}–{h.close} · Konyha: {h.kitchen}</dd>
+              </>
+            ))}
+          </dl>
+        </div>
+      </div>
+      <nav class="footer-col" aria-label="Lábléc menü">
+        <h2>Menü</h2>
+        <ul>
+          {NAV.map((n) => <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2>GDPR-információk</h2>
+        <ul>
+          {LEGAL.map((n) => <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>)}
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Kövess minket</h2>
+        <div class="socials">
+          <a href={site.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a>
+          <a href={site.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" /></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">© {year} Krém Pizzéria · {site.serviceNote}</div>
+  </div>
+</footer>

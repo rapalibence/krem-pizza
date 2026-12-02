@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<Base title="Az oldal nem található" description="A keresett oldal nem található." contactBand={false} noindex>
+  <PageHero badge="404" title="Hoppá!" text="Ezt az oldalt nem találjuk. Nézz körül az étlapon, vagy térj vissza a főoldalra." image="/img/bg/hero-etlap.webp">
+    <div class="btn-row">
+      <a class="btn" href="/">Főoldal</a>
+      <a class="btn btn--ghost" href="/etlap/">Étlap</a>
+    </div>
+  </PageHero>
+</Base>

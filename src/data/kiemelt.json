@@ -1,0 +1,61 @@
+{
+  "kulonlegessegek": [
+    {
+      "nev": "Kóstold meg!",
+      "leiras": "levegőn szárított mangalicasonka, kecskesajt, otelló szőlő zselé, pirított dió, extra szűz olivaolaj",
+      "ar": 4890,
+      "kep": "/img/dishes/kostold-meg.webp"
+    },
+    {
+      "nev": "Dolce Vita",
+      "leiras": "fior di latte, pármai sonka, sült barack, pirított mandula, rukkola",
+      "ar": 4890,
+      "kep": "/img/dishes/dolce-vita.webp"
+    },
+    {
+      "nev": "Lazacos avokádós saláta",
+      "leiras": "vegyes saláta, limeos avokádókrém, füstölt lazac, céklachips, fekete szezámmag",
+      "ar": 3990,
+      "kep": "/img/dishes/lazacos-avokados.webp"
+    },
+    {
+      "nev": "Kolbászos strozzapreti",
+      "leiras": "paradicsomszósz, szürkemarha kolbász, mangalica szalonna, pecorino, lilahagyma",
+      "ar": 4990,
+      "kep": "/img/dishes/kolbaszos-strozzapreti.webp"
+    }
+  ],
+  "szezonalis": [
+    {
+      "nev": "Szarvasgombás pizza",
+      "leiras": "szarvasgomba, kecskesajt, méz, pirított dió, szarvasgombás sajt, extra szűz olivaolaj",
+      "ar": 4890,
+      "kep": "/img/dishes/szarvasgombas.webp"
+    },
+    {
+      "nev": "Sütőtökös gnocchi",
+      "leiras": "házi gnocchi, sütőtök, pirított coppa tarja, parmezán, tökmag",
+      "ar": 4290,
+      "kep": "/img/dishes/sutotokos-gnocchi.webp"
+    },
+    {
+      "nev": "La Zucca saláta",
+      "leiras": "grillezett sütőtök, vegyes saláta, kaliforniai paprika, pikáns uborkás dresszing, parmezán",
+      "ar": 3290,
+      "kep": "/img/dishes/la-zucca.webp"
+    },
+    {
+      "nev": "Coppa pizza",
+      "leiras": "fior di latte, coppa tarja, koktélparadicsom, kapribogyó",
+      "ar": 4190,
+      "kep": "/img/dishes/coppa.webp"
+    }
+  ],
+  "fooldalEtlap": [
+    { "kategoria": "voros-pizzak", "db": 4 },
+    { "kategoria": "feher-pizzak", "db": 4 },
+    { "kategoria": "hazi-tesztak", "db": 4 },
+    { "kategoria": "salatak", "db": 4 }
+  ],
+  "velemenyek": []
+}

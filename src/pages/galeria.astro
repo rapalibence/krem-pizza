@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import gallery from '../data/galeria.json';
+
+const TABS = [
+  { id: 'mind', label: 'Mind' },
+  { id: 'enterior', label: 'Enteriőr' },
+  { id: 'terasz', label: 'Terasz' },
+  { id: 'pizzak', label: 'Pizzák' },
+  { id: 'tesztak', label: 'Tészták' },
+  { id: 'desszertek', label: 'Desszertek' },
+];
+const ALT: Record<string, string> = {
+  enterior: 'A Krém Pizzéria belső tere',
+  terasz: 'A Krém Pizzéria terasza',
+  pizzak: 'Kemencében sült pizza',
+  tesztak: 'Házi tészta',
+  desszertek: 'Desszert a Krém cukrászdából',
+};
+---
+<Base
+  title="Galéria"
+  description="Pillants be a székesfehérvári Krém Pizzéria hangulatába: enteriőr, terasz, nápolyi pizzák, házi tészták és desszertek."
+>
+  <PageHero
+    badge="Galéria"
+    title="Galéria"
+    text="Pillants be éttermünk hangulatába és ínycsiklandó fogásaink világába."
+    image="/img/bg/hero-galeria.webp"
+  />
+
+  <section class="gallery-sec doodle" id="tartalom" style="background-image:url('/img/bg/doodle-b.webp')">
+    <div class="container">
+      <div class="gal-tabs" role="group" aria-label="Szűrés kategóriára">
+        {TABS.map((t, i) => <button type="button" data-filter={t.id} aria-pressed={i === 0 ? 'true' : 'false'}>{t.label}</button>)}
+      </div>
+      <div class="gallery">
+        {gallery.map((g, i) => (
+          <figure data-cat={g.category}>
+            <button type="button" data-full={g.src} aria-label={`Kép nagyítása: ${ALT[g.category]}`}>
+              <img src={g.src} alt={ALT[g.category]} width="900" height="900" loading={i < 8 ? 'eager' : 'lazy'} decoding="async" />
+            </button>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <dialog class="lightbox" aria-label="Kép nagyítva">
+    <button type="button" aria-label="Bezárás">×</button>
+  </dialog>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const figures = document.querySelectorAll<HTMLElement>('.gallery figure');
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      figures.forEach((fig) => { fig.hidden = !(f === 'mind' || fig.dataset.cat === f); });
+    }));
+    const dlg = document.querySelector<HTMLDialogElement>('.lightbox');
+    const img = document.createElement('img');
+    dlg?.prepend(img);
+    document.querySelectorAll<HTMLButtonElement>('[data-full]').forEach((b) => b.addEventListener('click', () => {
+      if (!dlg || !img) return;
+      img.src = b.dataset.full || '';
+      img.alt = b.querySelector('img')?.alt || '';
+      dlg.showModal();
+    }));
+    dlg?.querySelector('button')?.addEventListener('click', () => dlg.close());
+    dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  </script>
+</Base>

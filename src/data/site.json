@@ -1,0 +1,25 @@
+{
+  "name": "Krém Pizzéria",
+  "tagline": "„ez más tészta”",
+  "url": "https://krempizza.hu",
+  "phone": "+36 20 55 44 888",
+  "phoneHref": "tel:+36205544888",
+  "email": "krempizza@gmail.com",
+  "address": {
+    "street": "Szabadságharcos út 40.",
+    "city": "Székesfehérvár",
+    "zip": "8000",
+    "full": "8000 Székesfehérvár, Szabadságharcos út 40."
+  },
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Kr%C3%A9m+Pizz%C3%A9ria+Sz%C3%A9kesfeh%C3%A9rv%C3%A1r+Szabads%C3%A1gharcos+%C3%BAt+40",
+  "mapsEmbed": "https://www.google.com/maps?q=Kr%C3%A9m+Pizz%C3%A9ria,+Sz%C3%A9kesfeh%C3%A9rv%C3%A1r,+Szabads%C3%A1gharcos+%C3%BAt+40&output=embed",
+  "wolt": "https://wolt.com/hu/hun/szekesfehervar/restaurant/krem-pizzeria",
+  "facebook": "https://www.facebook.com/krempizza",
+  "instagram": "https://www.instagram.com/krem_pizza/",
+  "serviceNote": "A feltüntetett árak bruttó árak, 12% szervizdíjat számolunk fel.",
+  "hours": [
+    { "label": "H–Cs", "days": ["Hétfő", "Kedd", "Szerda", "Csütörtök"], "schema": ["Monday", "Tuesday", "Wednesday", "Thursday"], "open": "11:30", "close": "21:30", "kitchen": "20:45" },
+    { "label": "P–Szo", "days": ["Péntek", "Szombat"], "schema": ["Friday", "Saturday"], "open": "11:30", "close": "22:00", "kitchen": "21:30" },
+    { "label": "V", "days": ["Vasárnap"], "schema": ["Sunday"], "open": "11:30", "close": "21:30", "kitchen": "20:45" }
+  ]
+}

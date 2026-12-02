@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+
+const days = site.hours.flatMap((h) => h.days.map((d) => ({ day: d, open: h.open, close: h.close, kitchen: h.kitchen })));
+---
+<Base
+  title="Kapcsolat és nyitvatartás"
+  description="Krém Pizzéria, 8000 Székesfehérvár, Szabadságharcos út 40. Telefon: +36 20 55 44 888, e-mail: krempizza@gmail.com. Nyitvatartás és térkép."
+  contactBand={false}
+>
+  <PageHero
+    badge="Kapcsolat"
+    title="Kapcsolat"
+    text="Lépj kapcsolatba velünk, foglalj asztalt, vagy érdeklődj elérhetőségeinken."
+    image="/img/bg/hero-kapcsolat.webp"
+  />
+
+  <section class="sec sec--alt" id="tartalom">
+    <div class="container" style="max-width:1280px">
+      <div class="contact-split">
+        <div class="contact-info">
+          <p class="eyebrow">Kapcsolat</p>
+          <h2 class="h2 h2--lined">Látogass el hozzánk</h2>
+          <p>Legyen szó egy gyors ebédről, egy frissen sütött pizzáról vagy egy kellemes vacsoráról, szeretettel várunk Székesfehérváron.</p>
+          <div class="ibox"><span class="ibox__icon"><Icon name="mail" /></span><div><h3>E-mail</h3><a href={`mailto:${site.email}`}>{site.email}</a></div></div>
+          <div class="ibox"><span class="ibox__icon"><Icon name="phone" /></span><div><h3>Telefon</h3><a href={site.phoneHref}>{site.phone}</a></div></div>
+          <div class="ibox"><span class="ibox__icon"><Icon name="pin" /></span><div><h3>Cím</h3><a href={site.mapsUrl} target="_blank" rel="noopener">{site.address.full}</a></div></div>
+          <div class="socials">
+            <a href={site.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a>
+            <a href={site.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" /></a>
+          </div>
+        </div>
+        <div class="contact-split__img"><img src="/img/contact.webp" alt="Vendég átveszi a Krém pizzát" width="595" height="517" loading="lazy" decoding="async" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="nyitva-cim">
+    <div class="container" style="max-width:1280px">
+      <div class="hours-grid">
+        <MapEmbed />
+        <div>
+          <h2 class="h2 h2--lined" id="nyitva-cim">Nyitvatartás</h2>
+          <ul class="hours-list">
+            {days.map((d) => (
+              <li><b>{d.day}</b><span>{d.open} – {d.close}<em>Konyha</em>{d.kitchen}</span></li>
+            ))}
+          </ul>
+          <p class="lunch-notes" style="text-align:left;margin-top:22px">{site.serviceNote}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
